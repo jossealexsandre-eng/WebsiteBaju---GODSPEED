@@ -37,12 +37,20 @@ RUN composer install --no-dev --no-scripts --no-autoloader --prefer-dist --no-in
 COPY . .
 COPY --from=frontend /app/public/build ./public/build
 
-# Ensure no dev hot-reload marker ships inside the image
+# Ensure no dev hot-reload marker ships inside the image and prepare autoload/caches
 RUN rm -f public/hot \
     && composer dump-autoload --optimize --no-dev \
     && php artisan package:discover --ansi \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
+
+# Pre-build a seeded SQLite template for zero-config deployments (ignored when DATABASE_URL / external DB is configured)
+RUN touch /app/database/seed.sqlite \
+    && APP_ENV=production DB_CONNECTION=sqlite DB_DATABASE=/app/database/seed.sqlite \
+       php artisan migrate --force --no-interaction \
+    && APP_ENV=production DB_CONNECTION=sqlite DB_DATABASE=/app/database/seed.sqlite \
+       php artisan db:seed --force --no-interaction \
+    && chmod 644 /app/database/seed.sqlite
 
 # Production PHP + OPcache settings
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
@@ -53,8 +61,15 @@ COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 RUN sed -i 's/\r$//' /usr/local/bin/docker-entrypoint.sh && chmod +x /usr/local/bin/docker-entrypoint.sh
 
 ENV PORT=80
+ENV APP_ENV=production
+ENV APP_DEBUG=false
 ENV LOG_CHANNEL=stderr
+ENV SESSION_DRIVER=cookie
+ENV CACHE_STORE=array
+ENV QUEUE_CONNECTION=sync
 ENV VIEW_COMPILED_PATH=/tmp/storage/framework/views
+ENV APP_SERVICES_CACHE=/tmp/storage/framework/services.php
+ENV DB_DATABASE=/tmp/database.sqlite
 
 EXPOSE 80
 
