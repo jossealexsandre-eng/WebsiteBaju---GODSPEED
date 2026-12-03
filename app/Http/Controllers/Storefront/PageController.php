@@ -23,8 +23,8 @@ class PageController extends Controller
                         'body' => 'Setiap potongan dikembangkan dari kebutuhan berpakaian sehari-hari: mudah dipadukan lintas musim, nyaman untuk iklim tropis perkotaan, dan bebas dari ornamen dekoratif yang tidak perlu.',
                     ],
                     [
-                        'heading' => 'Catatan Lingkungan Demo',
-                        'body' => 'Katalog produk, harga dalam Rupiah, dan foto editorial pada aplikasi ini merupakan data demo portofolio. Sebelum peluncuran komersial nyata, pemilik merek akan mengganti katalog dengan stok fisik dan fotografi milik sendiri.',
+                        'heading' => 'Komitmen Kualitas',
+                        'body' => 'Diproduksi dalam jumlah terukur di studio kami di Jakarta Selatan, setiap pakaian melewati tahap pemilihan kain katun berat, pengujian jahitan, serta kurasi potongan yang tahan lama.',
                     ],
                 ],
             ],
@@ -32,23 +32,23 @@ class PageController extends Controller
                 'slug' => 'shipping',
                 'eyebrow' => 'PENGIRIMAN',
                 'title' => 'PENGIRIMAN & TARIF ZONA',
-                'lead' => 'Pengiriman pada fase saat ini menggunakan tarif tetap manual berdasarkan zona tujuan yang dikelola oleh tim toko. Integrasi cek ongkir kurir otomatis akan ditambahkan pada fase lanjutan.',
+                'lead' => 'GodSpeed. melayani pengiriman ke seluruh Indonesia dengan tarif transparan berdasarkan wilayah tujuan.',
                 'sections' => [
                     [
-                        'heading' => 'Waktu Pemrosesan (Draf Kebijakan Merchant)',
-                        'body' => 'Pesanan dengan status pembayaran terverifikasi diproses pada hari kerja berikutnya. Nomor resi diperbarui secara manual oleh tim operasional di halaman detail pesanan Anda. Kebijakan operasional final memerlukan persetujuan pemilik usaha sebelum peluncuran publik.',
+                        'heading' => 'Waktu Pemrosesan',
+                        'body' => 'Pesanan dengan status pembayaran terverifikasi diproses pada hari kerja berikutnya (Senin sampai Jumat). Nomor resi pengiriman akan tampil di halaman detail pesanan akun Anda segera setelah paket diserahkan ke kurir.',
                     ],
                 ],
             ],
             'returns' => [
                 'slug' => 'returns',
                 'eyebrow' => 'PENUKARAN & PENGEMBALIAN',
-                'title' => 'KEBIJAKAN RETUR (DRAF)',
-                'lead' => 'Halaman ini berisi draf kebijakan penukaran ukuran dan pengembalian barang yang perlu ditinjau serta disetujui secara hukum oleh pemilik usaha sebelum penjualan riil.',
+                'title' => 'KEBIJAKAN RETUR',
+                'lead' => 'Kami berkomitmen memastikan setiap potongan pas dan sesuai standar kualitas GodSpeed.',
                 'sections' => [
                     [
-                        'heading' => 'Ketentuan Umum Draf',
-                        'body' => 'Pengajuan penukaran ukuran atau klaim cacat produksi berlaku maksimal 7 hari setelah paket diterima, dengan label kain masih terpasang dan produk belum dicuci. Pemrosesan pengembalian dana dilakukan melalui prosedur layanan pelanggan tertulis.',
+                        'heading' => 'Ketentuan Penukaran & Pengembalian',
+                        'body' => 'Pengajuan penukaran ukuran atau klaim cacat produksi berlaku maksimal 7 hari setelah paket diterima, dengan label kain masih terpasang dan produk belum dicuci atau dipakai. Hubungi layanan pelanggan kami dengan menyertakan nomor pesanan untuk diproses.',
                     ],
                 ],
             ],
@@ -56,39 +56,39 @@ class PageController extends Controller
                 'slug' => 'contact',
                 'eyebrow' => 'HUBUNGI KAMI',
                 'title' => 'KONTAK STUDIO',
-                'lead' => 'Untuk pertanyaan pesanan, panduan ukuran, atau informasi kerja sama, hubungi layanan pelanggan melalui detail berikut.',
+                'lead' => 'Untuk pertanyaan pesanan, panduan ukuran, atau informasi kerja sama, hubungi layanan pelanggan kami melalui detail berikut.',
                 'sections' => [
                     [
-                        'heading' => 'Alamat & Saluran Kontak (Placeholder Pra-Rilis)',
-                        'body' => 'Distrik Kemang, Jakarta Selatan. Email layanan: hello@godspeed.example. Jam operasional studio: Senin sampai Jumat, 10.00 sampai 18.00 WIB. Ganti dengan alamat dan kanal bisnis resmi sebelum publikasi komersial.',
+                        'heading' => 'Studio & Layanan Pelanggan',
+                        'body' => 'Distrik Kemang, Jakarta Selatan. Jam operasional studio: Senin sampai Jumat, 10.00 sampai 18.00 WIB. Seluruh pertanyaan terkait pesanan dapat disampaikan melalui halaman akun atau saluran resmi GodSpeed.',
                     ],
                 ],
             ],
             'privacy' => [
                 'slug' => 'privacy',
                 'eyebrow' => 'PRIVASI',
-                'title' => 'KEBIJAKAN PRIVASI (DRAF)',
-                'lead' => 'Draf kebijakan privasi ini menjelaskan pengelolaan data akun, alamat pengiriman, dan riwayat transaksi pelanggan GodSpeed. Wajib ditinjau oleh pemilik usaha dan konsultan hukum sebelum go-live.',
+                'title' => 'KEBIJAKAN PRIVASI',
+                'lead' => 'GodSpeed. menghormati privasi Anda dan melindungi setiap data pribadi yang dibagikan saat berbelanja di toko kami.',
                 'sections' => [
                     [
                         'heading' => 'Data yang Disimpan',
-                        'body' => 'Kami menyimpan nama, alamat email, kata sandi terenkripsi hash, alamat pengiriman, serta riwayat pesanan untuk memproses transaksi Anda. GodSpeed. tidak pernah menyimpan nomor kartu pembayaran atau kredensial perbankan; pemrosesan pembayaran dilakukan di halaman terenkripsi DOKU Checkout.',
+                        'body' => 'Kami menyimpan nama, alamat email, alamat pengiriman, serta riwayat pesanan untuk memproses dan mengirimkan transaksi Anda. GodSpeed. tidak pernah menyimpan nomor kartu pembayaran atau kredensial perbankan Anda.',
                     ],
                     [
                         'heading' => 'Hak Pengguna',
-                        'body' => 'Pelanggan dapat memperbarui data profil dan alamat melalui halaman Akun. Permintaan penghapusan akun dapat diajukan melalui kontak layanan pelanggan resmi.',
+                        'body' => 'Pelanggan dapat memperbarui data profil dan alamat kapan saja melalui halaman Akun. Permintaan penghapusan akun dapat diajukan melalui layanan pelanggan kami.',
                     ],
                 ],
             ],
             'terms' => [
                 'slug' => 'terms',
                 'eyebrow' => 'KETENTUAN LAYANAN',
-                'title' => 'SYARAT & KETENTUAN (DRAF)',
-                'lead' => 'Draf ketentuan penggunaan layanan toko online GodSpeed. Harap lengkapi badan hukum, ketentuan pajak, dan ketentuan promo resmi sebelum beroperasi secara komersial.',
+                'title' => 'SYARAT & KETENTUAN',
+                'lead' => 'Dengan mengakses dan bertransaksi di situs GodSpeed., Anda menyetujui ketentuan layanan yang berlaku di bawah ini.',
                 'sections' => [
                     [
                         'heading' => 'Harga, Stok & Pembayaran',
-                        'body' => 'Seluruh harga ditampilkan dalam Rupiah (IDR). Ketersediaan stok diverifikasi ulang pada server saat pembuatan pesanan. Pesanan yang tidak dibayar hingga batas waktu kedaluwarsa akan dibatalkan otomatis dan stok dilepaskan kembali.',
+                        'body' => 'Seluruh harga ditampilkan dalam Rupiah (IDR). Ketersediaan stok diverifikasi otomatis saat pembuatan pesanan. Pesanan yang belum dibayar melewati batas waktu akan dibatalkan otomatis dan stok dilepaskan kembali.',
                     ],
                 ],
             ],

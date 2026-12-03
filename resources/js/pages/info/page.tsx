@@ -57,7 +57,7 @@ export default function InfoPage({ page, shippingZones }: InfoPageProps) {
                     <MotionReveal delay={0.1} yOffset={18} className="mt-10 border border-[var(--gs-border)] bg-[var(--gs-surface)] p-6">
                         <section>
                             <h2 className="font-display text-xs font-semibold tracking-[0.14em] uppercase">
-                                Tarif Zona Pengiriman Aktif (Manual Admin)
+                                Tarif Zona Pengiriman
                             </h2>
                             <div className="mt-4 space-y-6">
                                 {shippingZones.map((zone) => (

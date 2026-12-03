@@ -49,8 +49,7 @@ class CheckoutController extends Controller
             'cartData' => $cart,
             'addresses' => $addresses,
             'shippingZones' => $shippingZones,
-            'dokuConfigured' => $this->paymentGateway->isConfigured(),
-            'dokuEnv' => $this->paymentGateway->environment(),
+            'paymentAvailable' => $this->paymentGateway->isConfigured(),
         ]);
     }
 
@@ -179,16 +178,19 @@ class CheckoutController extends Controller
                     return Inertia::location($payment->payment_url);
                 }
             } catch (DokuConfigurationException $e) {
-                return back()->with('error', $e->getMessage());
+                report($e);
+
+                return back()->with('error', 'Kanal pembayaran online sedang tidak tersedia. Silakan coba beberapa saat lagi.');
             } catch (\Throwable $e) {
-                return back()->with('error', $e->getMessage());
+                report($e);
+
+                return back()->with('error', 'Gagal memproses pembayaran saat ini. Silakan coba kembali.');
             }
         }
 
         return Inertia::render('checkout/pay', [
             'order' => $order,
-            'dokuConfigured' => $this->paymentGateway->isConfigured(),
-            'dokuEnv' => $this->paymentGateway->environment(),
+            'paymentAvailable' => $this->paymentGateway->isConfigured(),
             'paymentUrl' => $order->latestPayment?->payment_url,
         ]);
     }
@@ -212,7 +214,6 @@ class CheckoutController extends Controller
         return Inertia::render('checkout/return', [
             'order' => $order,
             'orderNumber' => $orderNumber,
-            'dokuEnv' => $this->paymentGateway->environment(),
         ]);
     }
 }

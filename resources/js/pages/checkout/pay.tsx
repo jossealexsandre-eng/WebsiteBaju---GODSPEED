@@ -14,15 +14,14 @@ import { useState } from 'react';
 
 interface CheckoutPayProps {
     order: OrderData;
-    dokuConfigured: boolean;
-    dokuEnv: string;
+    paymentAvailable: boolean;
     paymentUrl: string | null;
 }
 
-export default function CheckoutPayPage({ order, dokuConfigured, dokuEnv, paymentUrl }: CheckoutPayProps) {
+export default function CheckoutPayPage({ order, paymentAvailable, paymentUrl }: CheckoutPayProps) {
     const [submitting, setSubmitting] = useState(false);
 
-    const initiateDoku = () => {
+    const initiatePayment = () => {
         setSubmitting(true);
         router.post(
             `/checkout/pay/${order.order_number}`,
@@ -67,7 +66,7 @@ export default function CheckoutPayPage({ order, dokuConfigured, dokuEnv, paymen
                             <p className="text-[var(--gs-muted)] uppercase">Batas Waktu Reservasi Stok</p>
                             <p className="mt-1 font-medium">{formatDateTimeID(order.payment_expires_at)}</p>
                             <p className="mt-0.5 text-[11px] text-[var(--gs-muted)]">
-                                Lingkungan pembayaran: DOKU Checkout ({dokuEnv})
+                                Metode: Pembayaran Online Terenkripsi
                             </p>
                         </div>
                     </div>
@@ -98,31 +97,31 @@ export default function CheckoutPayPage({ order, dokuConfigured, dokuEnv, paymen
                                     href={paymentUrl}
                                     className="flex min-h-[50px] w-full items-center justify-center gap-2 bg-[#191919] px-6 font-display text-xs font-semibold tracking-[0.16em] text-[#F7F6F0] uppercase transition-colors hover:bg-[#3A3935]"
                                 >
-                                    <span>Lanjutkan ke Halaman DOKU Checkout</span>
+                                    <span>Lanjutkan ke Halaman Pembayaran</span>
                                     <ExternalLink className="h-4 w-4" aria-hidden="true" />
                                 </a>
                             </MagneticWrap>
-                        ) : dokuConfigured ? (
+                        ) : paymentAvailable ? (
                             <MagneticWrap pull={5} className="block w-full">
                                 <button
                                     type="button"
                                     disabled={submitting}
-                                    onClick={initiateDoku}
+                                    onClick={initiatePayment}
                                     className="flex min-h-[50px] w-full items-center justify-center gap-2 bg-[#191919] px-6 font-display text-xs font-semibold tracking-[0.16em] text-[#F7F6F0] uppercase transition-colors hover:bg-[#3A3935] disabled:opacity-60"
                                 >
                                     <span>
-                                        {submitting ? 'Menghubungkan ke DOKU Sandbox...' : 'Bayar Sekarang via DOKU Checkout'}
+                                        {submitting ? 'Memproses Pembayaran...' : 'Bayar Sekarang'}
                                     </span>
                                 </button>
                             </MagneticWrap>
                         ) : (
                             <div className="border border-[#9B332D]/40 bg-[#FBF1F0] p-5 text-xs leading-relaxed text-[#7A2520]">
-                                <p className="font-semibold uppercase">DOKU Sandbox Belum Dikonfigurasi</p>
+                                <p className="font-semibold uppercase">Pembayaran Online Sedang Dalam Pemeliharaan</p>
                                 <p className="mt-2">
-                                    Pesanan <strong>{order.order_number}</strong> berhasil dibuat dan stok telah direservasi di MySQL. Untuk mengaktifkan redirect ke DOKU Hosted Checkout, isi `DOKU_CLIENT_ID` dan `DOKU_SECRET_KEY` dari DOKU Sandbox Dashboard pada file `.env`, lalu muat ulang halaman ini.
+                                    Pesanan <strong>{order.order_number}</strong> berhasil dibuat dan stok Anda telah diamankan. Silakan hubungi tim layanan pelanggan kami atau cek kembali beberapa saat lagi untuk menyelesaikan pembayaran.
                                 </p>
                                 <p className="mt-2">
-                                    Status pesanan tetap <strong>Menunggu pembayaran</strong> sampai webhook terverifikasi dari DOKU diterima server.
+                                    Status pesanan tetap <strong>Menunggu pembayaran</strong> hingga transaksi Anda terkonfirmasi.
                                 </p>
                             </div>
                         )}
@@ -130,7 +129,7 @@ export default function CheckoutPayPage({ order, dokuConfigured, dokuEnv, paymen
                         <div className="flex items-start gap-2.5 bg-[var(--gs-bg)] p-3.5 text-[11px] leading-relaxed text-[var(--gs-muted)]">
                             <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#191919]" aria-hidden="true" />
                             <p>
-                                GodSpeed. tidak pernah menyimpan nomor kartu atau kredensial pembayaran Anda. Status lunas hanya diperbarui setelah server menerima dan memverifikasi tanda tangan kriptografi notifikasi DOKU.
+                                GodSpeed. tidak pernah menyimpan nomor kartu atau kredensial pembayaran Anda. Status pembayaran diperbarui secara otomatis setelah transaksi terverifikasi.
                             </p>
                         </div>
 

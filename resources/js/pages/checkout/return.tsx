@@ -8,10 +8,9 @@ import { motion } from 'framer-motion';
 interface PaymentReturnProps {
     order: OrderData | null;
     orderNumber: string;
-    dokuEnv: string;
 }
 
-export default function PaymentReturnPage({ order, orderNumber, dokuEnv }: PaymentReturnProps) {
+export default function PaymentReturnPage({ order, orderNumber }: PaymentReturnProps) {
     return (
         <StorefrontLayout>
             <Head title="Status Pembayaran | GodSpeed." />
@@ -24,7 +23,7 @@ export default function PaymentReturnPage({ order, orderNumber, dokuEnv }: Payme
                     className="border border-[var(--gs-border)] bg-[var(--gs-surface)] p-6 sm:p-10"
                 >
                     <p className="font-display text-[11px] tracking-[0.16em] text-[var(--gs-muted)] uppercase">
-                        Konfirmasi Pengembalian DOKU ({dokuEnv})
+                        Konfirmasi Pembayaran
                     </p>
                     <h1 className="mt-2 font-display text-2xl font-semibold tracking-[0.06em] uppercase">
                         <EditorialTextMask>
@@ -53,7 +52,7 @@ export default function PaymentReturnPage({ order, orderNumber, dokuEnv }: Payme
 
                             {order.status === 'pending_payment' && (
                                 <p className="border border-[var(--gs-border)] bg-[var(--gs-bg)] p-4 leading-relaxed text-[var(--gs-muted)]">
-                                    Halaman redirect browser bukan bukti final pembayaran. Pesanan akan otomatis berubah menjadi <strong>Pembayaran diterima</strong> segera setelah notifikasi webhook resmi DOKU terverifikasi oleh server kami.
+                                    Kami sedang memverifikasi transaksi Anda. Status pesanan akan otomatis berubah menjadi <strong>Pembayaran diterima</strong> segera setelah konfirmasi diterima.
                                 </p>
                             )}
 

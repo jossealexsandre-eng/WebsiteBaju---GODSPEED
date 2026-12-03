@@ -17,16 +17,14 @@ interface CheckoutPageProps {
     cartData: CartPayload;
     addresses: AddressData[];
     shippingZones: ShippingZoneData[];
-    dokuConfigured: boolean;
-    dokuEnv: string;
+    paymentAvailable: boolean;
 }
 
 export default function CheckoutPage({
     cartData,
     addresses,
     shippingZones,
-    dokuConfigured,
-    dokuEnv,
+    paymentAvailable,
 }: CheckoutPageProps) {
     const defaultAddress = addresses.find((a) => a.is_default) ?? addresses[0] ?? null;
     const allRates = useMemo(() => shippingZones.flatMap((z) => z.rates), [shippingZones]);
@@ -148,7 +146,7 @@ export default function CheckoutPage({
                 <div className="pb-5">
                     <MotionReveal yOffset={10}>
                         <p className="font-display text-[11px] tracking-[0.16em] text-[var(--gs-muted)] uppercase">
-                            Checkout | DOKU {dokuEnv}
+                            Checkout
                         </p>
                     </MotionReveal>
                     <h1 className="mt-1 font-display text-2xl font-semibold tracking-[0.08em] uppercase sm:text-3xl">
@@ -157,14 +155,14 @@ export default function CheckoutPage({
                 </div>
                 <HairlineDraw className="h-[1px] w-full bg-[var(--gs-border)]" />
 
-                {!dokuConfigured && (
+                {!paymentAvailable && (
                     <MotionReveal
                         delay={0.08}
                         yOffset={10}
                         className="mt-6 border border-[#7A5413]/40 bg-[#FBF7EC] p-4 text-xs leading-relaxed text-[#5C4110]"
                     >
                         <div role="status">
-                            <strong>Catatan Integrasi DOKU Sandbox:</strong> Kredensial DOKU Sandbox (`DOKU_CLIENT_ID` dan `DOKU_SECRET_KEY`) belum diisi pada server. Anda tetap dapat membuat pesanan dan melihat alur reservasi stok; sesi pembayaran DOKU akan aktif segera setelah kredensial sandbox dimasukkan ke file `.env`.
+                            <strong>Informasi Pembayaran:</strong> Kanal pembayaran online sedang dalam pemeliharaan berkala. Anda tetap dapat membuat pesanan dan mengamankan reservasi stok Anda.
                         </div>
                     </MotionReveal>
                 )}
@@ -399,10 +397,10 @@ export default function CheckoutPage({
                         <MotionReveal delay={0.12}>
                             <section className="border border-[var(--gs-border)] bg-[var(--gs-surface)] p-6">
                                 <h2 className="font-display text-xs font-semibold tracking-[0.14em] uppercase">
-                                    2. Metode Pengiriman (Tarif Zona Manual Admin)
+                                    2. Metode Pengiriman
                                 </h2>
                                 <p className="mt-1 text-xs text-[var(--gs-muted)]">
-                                    Pilih layanan sesuai zona tujuan Anda. Tarif dihitung tetap oleh admin toko, bukan cek ongkir kurir real-time.
+                                    Pilih layanan pengiriman sesuai wilayah tujuan Anda.
                                 </p>
 
                                 <div className="mt-4 space-y-5">
@@ -638,7 +636,7 @@ export default function CheckoutPage({
                             </MagneticWrap>
 
                             <p className="mt-3 text-[11px] leading-relaxed text-[var(--gs-muted)]">
-                                Total dihitung ulang oleh server Laravel sebelum reservasi stok dibuat. Pembayaran diarahkan ke halaman terenkripsi DOKU Checkout ({dokuEnv}).
+                                Total pesanan diverifikasi otomatis sebelum reservasi stok dibuat. Pembayaran diproses melalui halaman checkout terenkripsi.
                             </p>
                         </div>
                     </aside>

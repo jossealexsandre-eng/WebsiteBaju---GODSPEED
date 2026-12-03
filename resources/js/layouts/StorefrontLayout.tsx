@@ -38,7 +38,7 @@ const GODSPEED_FOOTER_CREW: CrewMember[] = [
 
 export function StorefrontLayout({ children, transparentHeader = false }: StorefrontLayoutProps) {
     const page = usePage<SharedProps>();
-    const { auth, nav, cart, flash, storeMode, dokuEnv } = page.props;
+    const { auth, nav, cart, flash } = page.props;
     const currentPath = page.url.split('?')[0];
 
     const [announcementDismissed, setAnnouncementDismissed] = useState(false);
@@ -451,7 +451,7 @@ export function StorefrontLayout({ children, transparentHeader = false }: Storef
                     accent: '#9B332D',
                 }}
                 fontFamily="'Archivo', 'Arial Black', 'Helvetica Neue', Arial, sans-serif"
-                copyright={`© 2026 GodSpeed. Mode ${storeMode} | DOKU ${dokuEnv}. Studio Jakarta Selatan.`}
+                copyright="© 2026 GodSpeed. Studio Jakarta Selatan. All rights reserved."
                 legal={[
                     { label: 'Privasi', href: '/privacy' },
                     { label: 'Syarat & Ketentuan', href: '/terms' },

@@ -580,7 +580,7 @@ export default function ProductShowPage({ product, relatedProducts }: ProductSho
 
                                 <EditorialAccordion title="Pengiriman & Pembayaran">
                                     <p className="text-xs leading-relaxed text-[var(--gs-muted)]">
-                                        Tarif ongkos kirim ditentukan berdasarkan zona tujuan saat checkout. Pembayaran diproses secara aman melalui DOKU Checkout (mode Sandbox untuk pengujian portofolio).
+                                        Tarif ongkos kirim ditentukan berdasarkan wilayah tujuan saat checkout. Pembayaran diproses secara aman dan terenkripsi.
                                     </p>
                                 </EditorialAccordion>
                             </div>

@@ -215,8 +215,8 @@ export interface OrderData {
 
 export interface SharedProps {
     name: string;
-    storeMode: string;
-    dokuEnv: string;
+    storeMode: string | null;
+    dokuEnv: string | null;
     auth: {
         user: UserSummary | null;
     };

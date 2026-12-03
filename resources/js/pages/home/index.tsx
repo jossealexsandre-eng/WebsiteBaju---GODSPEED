@@ -463,7 +463,7 @@ export default function HomePage({ hero, lookbook, readyToWear, newArrivals, cat
                             <div>
                                 <MotionReveal yOffset={10}>
                                     <p className="font-display text-[11px] font-semibold tracking-[0.16em] text-[var(--gs-sale)] uppercase">
-                                        Promo Aktif Terjadwal Server
+                                        Limited Flash Sale
                                     </p>
                                 </MotionReveal>
                                 <h2

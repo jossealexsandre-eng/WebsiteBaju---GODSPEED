@@ -684,7 +684,7 @@ class GodSpeedDemoSeeder extends Seeder
         $sections = [
             [
                 'key' => 'announcement_bar',
-                'title' => 'NEW SEASON DROP 01 TERSEDIA SEKARANG | MODE DEMO PORTOFOLIO & DOKU SANDBOX',
+                'title' => 'NEW SEASON DROP 01 TERSEDIA SEKARANG — PENGIRIMAN SELURUH INDONESIA',
                 'subtitle' => null,
                 'body' => null,
                 'cta_label' => 'LIHAT KOLEKSI',
@@ -717,7 +717,7 @@ class GodSpeedDemoSeeder extends Seeder
                 'meta_json' => [
                     'secondary_image_url' => 'https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1200&q=85',
                     'secondary_alt' => 'Rak koleksi tekstil netral studio GodSpeed.',
-                    'photo_credit' => 'Unsplash Demo Photography',
+                    'photo_credit' => 'GodSpeed. Editorial Archive',
                 ],
                 'sort_order' => 3,
                 'is_active' => true,

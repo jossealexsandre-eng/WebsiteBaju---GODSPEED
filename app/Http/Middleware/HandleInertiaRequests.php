@@ -37,8 +37,8 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'name' => config('app.name', 'GodSpeed.'),
-            'storeMode' => config('services.godspeed.store_mode', 'demo'),
-            'dokuEnv' => config('services.doku.env', 'sandbox'),
+            'storeMode' => $isAdminArea ? config('services.godspeed.store_mode', 'production') : null,
+            'dokuEnv' => $isAdminArea ? config('services.doku.env', 'sandbox') : null,
             'auth' => [
                 'user' => $user ? [
                     'id' => $user->id,
