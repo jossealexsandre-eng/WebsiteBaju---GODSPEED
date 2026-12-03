@@ -44,17 +44,18 @@ RUN rm -f public/hot \
     && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache \
     && chmod -R 775 storage bootstrap/cache
 
-# Pre-build a seeded SQLite template for zero-config deployments (ignored when DATABASE_URL / external DB is configured)
+# Pre-build a catalog-only seeded SQLite template (zero hardcoded user/admin credentials)
 RUN touch /app/database/seed.sqlite \
     && APP_ENV=production DB_CONNECTION=sqlite DB_DATABASE=/app/database/seed.sqlite \
        php artisan migrate --force --no-interaction \
     && APP_ENV=production DB_CONNECTION=sqlite DB_DATABASE=/app/database/seed.sqlite \
-       php artisan db:seed --force --no-interaction \
+       php artisan db:seed --class=GodSpeedDemoSeeder --force --no-interaction \
     && chmod 644 /app/database/seed.sqlite
 
-# Production PHP + OPcache settings
+# Production PHP hardening + OPcache settings
 RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && printf "opcache.enable=1\nopcache.validate_timestamps=0\nopcache.memory_consumption=128\nopcache.max_accelerated_files=10000\n" > "$PHP_INI_DIR/conf.d/opcache-prod.ini"
+    && printf "opcache.enable=1\nopcache.validate_timestamps=0\nopcache.memory_consumption=128\nopcache.max_accelerated_files=10000\n" > "$PHP_INI_DIR/conf.d/opcache-prod.ini" \
+    && printf "expose_php=Off\ndisplay_errors=Off\ndisplay_startup_errors=Off\nlog_errors=On\nsession.cookie_httponly=1\nsession.use_strict_mode=1\n" > "$PHP_INI_DIR/conf.d/security.ini"
 
 COPY Caddyfile /etc/caddy/Caddyfile
 COPY docker/entrypoint.sh /usr/local/bin/docker-entrypoint.sh
@@ -65,7 +66,7 @@ ENV APP_ENV=production
 ENV APP_DEBUG=false
 ENV LOG_CHANNEL=stderr
 ENV SESSION_DRIVER=cookie
-ENV CACHE_STORE=array
+ENV CACHE_STORE=database
 ENV QUEUE_CONNECTION=sync
 ENV VIEW_COMPILED_PATH=/tmp/storage/framework/views
 ENV APP_SERVICES_CACHE=/tmp/storage/framework/services.php

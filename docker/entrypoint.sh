@@ -23,4 +23,13 @@ if [ "${AUTO_MIGRATE:-false}" = "true" ]; then
     php /app/artisan migrate --force --no-interaction
 fi
 
+# Provision admin account at runtime only when explicitly configured via encrypted server env vars
+if [ -n "${GODSPEED_ADMIN_EMAIL:-}" ] && [ -n "${GODSPEED_ADMIN_PASSWORD:-}" ]; then
+    php /app/artisan godspeed:create-admin \
+        --name="${GODSPEED_ADMIN_NAME:-GodSpeed Admin}" \
+        --email="${GODSPEED_ADMIN_EMAIL}" \
+        --password="${GODSPEED_ADMIN_PASSWORD}" \
+        --no-interaction >/dev/null 2>&1 || true
+fi
+
 exec frankenphp run --config /etc/caddy/Caddyfile
