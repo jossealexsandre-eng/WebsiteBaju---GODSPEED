@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin
+Disallow: /account
+Disallow: /checkout
+Disallow: /login
+Disallow: /register
+Disallow: /webhooks/
+Allow: /

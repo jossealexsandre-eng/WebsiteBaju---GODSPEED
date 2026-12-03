@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000" fill="none">
+  <rect width="800" height="1000" fill="#EFECE4"/>
+  <rect x="40" y="40" width="720" height="920" stroke="#DCDAD2" stroke-width="1"/>
+  <path d="M310 350L360 320H440L490 350L530 430L475 455L455 410V650H345V410L325 455L270 430L310 350Z" stroke="#8F8C83" stroke-width="2" fill="#F7F6F0"/>
+  <text x="400" y="740" text-anchor="middle" fill="#5E5B53" font-family="Arial, sans-serif" font-size="16" letter-spacing="4">GODSPEED.</text>
+  <text x="400" y="772" text-anchor="middle" fill="#6E6B63" font-family="Arial, sans-serif" font-size="12" letter-spacing="2">IMAGE PLACEHOLDER</text>
+</svg>
